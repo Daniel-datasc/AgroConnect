@@ -1,0 +1,35 @@
+digraph ER {
+  rankdir=LR; nodesep=0.6; ranksep=1.0;
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#2F6B3F", arrowhead=crow, arrowtail=tee, dir=both];
+
+  User [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#8A948A"><FONT COLOR="white"><B>auth_user</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>username<BR ALIGN="LEFT"/>password (hash)<BR ALIGN="LEFT"/>is_staff<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  Agricultor [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#2F6B3F"><FONT COLOR="white"><B>Agricultor</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>user_id (FK, 1:1)<BR ALIGN="LEFT"/>nombre<BR ALIGN="LEFT"/>email (único)<BR ALIGN="LEFT"/>telefono<BR ALIGN="LEFT"/>direccion<BR ALIGN="LEFT"/>creado_en<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  Cultivo [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#2F6B3F"><FONT COLOR="white"><B>Cultivo</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>agricultor_id (FK)<BR ALIGN="LEFT"/>nombre<BR ALIGN="LEFT"/>tipo<BR ALIGN="LEFT"/>fecha_siembra<BR ALIGN="LEFT"/>superficie (ha)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  Inventario [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#2F6B3F"><FONT COLOR="white"><B>Inventario</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>cultivo_id (FK)<BR ALIGN="LEFT"/>producto<BR ALIGN="LEFT"/>cantidad (≥ 0)<BR ALIGN="LEFT"/>unidad<BR ALIGN="LEFT"/>fecha_ingreso<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  Movimiento [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#B5791F"><FONT COLOR="white"><B>MovimientoInventario</B><BR/>(extensión)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>inventario_id (FK)<BR ALIGN="LEFT"/>tipo (entrada/salida)<BR ALIGN="LEFT"/>cantidad (&gt; 0)<BR ALIGN="LEFT"/>stock_resultante<BR ALIGN="LEFT"/>motivo<BR ALIGN="LEFT"/>fecha<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  Reporte [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#2F6B3F"><FONT COLOR="white"><B>ReporteSostenibilidad</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">id (PK)<BR ALIGN="LEFT"/>cultivo_id (FK)<BR ALIGN="LEFT"/>uso_agua (m³)<BR ALIGN="LEFT"/>uso_fertilizantes (kg)<BR ALIGN="LEFT"/>huella_carbono (kg CO₂e)<BR ALIGN="LEFT"/>fecha_reporte<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  User -> Agricultor [label="1 : 0..1", arrowhead=tee, arrowtail=tee];
+  Agricultor -> Cultivo [label="1 : N"];
+  Cultivo -> Inventario [label="1 : N"];
+  Cultivo -> Reporte [label="1 : N"];
+  Inventario -> Movimiento [label="1 : N"];
+}

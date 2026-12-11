@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python
+cachedir: .pytest_cache
+django: version: 5.2.20, settings: config.settings_test (from ini)
+rootdir: /home/claude/agroconnect
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.10, django-4.14.0
+collecting ... collected 32 items
+
+tests/test_api.py::test_sin_token_la_api_responde_401 PASSED             [  3%]
+tests/test_api.py::test_login_jwt_entrega_tokens PASSED                  [  6%]
+tests/test_api.py::test_login_con_clave_incorrecta_responde_401 PASSED   [  9%]
+tests/test_api.py::test_login_informa_el_rol[admin-administrador] PASSED [ 12%]
+tests/test_api.py::test_login_informa_el_rol[maria-agricultor] PASSED    [ 15%]
+tests/test_api.py::test_agricultor_solo_ve_sus_cultivos PASSED           [ 18%]
+tests/test_api.py::test_admin_ve_todos_los_cultivos PASSED               [ 21%]
+tests/test_api.py::test_agricultor_no_accede_a_cultivo_ajeno PASSED      [ 25%]
+tests/test_api.py::test_agricultor_no_puede_crear_agricultores PASSED    [ 28%]
+tests/test_api.py::test_usuario_sin_perfil_de_agricultor_es_rechazado PASSED [ 31%]
+tests/test_api.py::test_admin_crea_agricultor_con_acceso PASSED          [ 34%]
+tests/test_api.py::test_admin_filtra_cultivos_por_agricultor PASSED      [ 37%]
+tests/test_api.py::test_cultivo_se_asigna_al_agricultor_autenticado PASSED [ 40%]
+tests/test_api.py::test_agricultor_no_crea_cultivo_para_otro PASSED      [ 43%]
+tests/test_api.py::test_cultivo_rechaza_datos_invalidos[superficie-0] PASSED [ 46%]
+tests/test_api.py::test_cultivo_rechaza_datos_invalidos[superficie--2] PASSED [ 50%]
+tests/test_api.py::test_cultivo_rechaza_datos_invalidos[tipo-inexistente] PASSED [ 53%]
+tests/test_api.py::test_cultivo_rechaza_fecha_futura PASSED              [ 56%]
+tests/test_api.py::test_movimientos_actualizan_el_stock PASSED           [ 59%]
+tests/test_api.py::test_salida_mayor_al_stock_responde_400_y_no_cambia_el_stock PASSED [ 62%]
+tests/test_api.py::test_no_se_modifica_la_cantidad_directamente PASSED   [ 65%]
+tests/test_api.py::test_agricultor_no_mueve_inventario_ajeno PASSED      [ 68%]
+tests/test_api.py::test_inventario_rechaza_cantidad_negativa PASSED      [ 71%]
+tests/test_api.py::test_reporte_en_cultivo_ajeno_es_rechazado PASSED     [ 75%]
+tests/test_api.py::test_resumen_agrega_con_filter_annotate_aggregate PASSED [ 78%]
+tests/test_api.py::test_resumen_del_agricultor_solo_incluye_lo_suyo PASSED [ 81%]
+tests/test_api.py::test_resumen_filtra_por_rango_de_fechas PASSED        [ 84%]
+tests/test_api.py::test_resumen_rechaza_rango_invertido PASSED           [ 87%]
+tests/test_api.py::test_esquema_openapi_y_salud_responden PASSED         [ 90%]
+tests/test_servicios.py::test_entrada_suma_al_stock PASSED               [ 93%]
+tests/test_servicios.py::test_salida_resta_del_stock PASSED              [ 96%]
+tests/test_servicios.py::test_salida_mayor_al_stock_se_rechaza PASSED    [100%]
+
+============================== 32 passed in 1.11s ==============================

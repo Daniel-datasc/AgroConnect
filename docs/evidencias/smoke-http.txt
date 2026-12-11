@@ -1,0 +1,29 @@
+--- HTTP sin TLS (debe redirigir a HTTPS)
+HTTP/1.1 301 Moved Permanently
+Server: gunicorn
+Location: https://localhost:8765/api/cultivos/
+--- Cabeceras de seguridad (vía HTTPS del proxy)
+HTTP/1.1 200 OK
+X-Frame-Options: DENY
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+--- Sin token (esperado 401)
+401
+--- CORS origen no permitido (0 = sin cabecera)
+0
+--- CORS origen permitido
+access-control-allow-origin: https://frontend.agroconnect.cl
+--- María (agricultor): sus cultivos
+['Maíz Parcela 2', 'Viñedo Norte']
+--- Admin: todos los cultivos
+['Maíz Parcela 2', 'Trigo Sur', 'Viñedo Norte']
+--- María intenta crear agricultor (esperado 403)
+403
+--- Resumen de María
+{"totales":{"cultivos_activos":2,"total_reportes":3,"total_agua":"3350.00","total_fertilizantes":"243.00","huella_promedio":"366.67","stock_total":"220.00"},"por_cultivo":[{"cultivo_id":1,"nombre":"Viñedo Norte","total_reportes":2,"total_agua":"2550.00","total_fertilizantes":"183.00","huella_promedio":"402.50"},{"cultivo_id":2,"nombre":"Maíz Parcela 2","total_reportes":1,"total_agua":"800.00","total_fertilizantes":"60.00","huella_promedio":"295.00"}]}
+--- Salida mayor al stock (esperado 400)
+{"cantidad":"Stock insuficiente: disponible 170.00, solicitado 99999.00."}
+HTTP 400
+--- Swagger
+200
